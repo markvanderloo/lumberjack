@@ -115,13 +115,13 @@ cellwise <- R6Class("cellwise"
         msgf("Dumped a log at %s",file)
       }
   }
-  , finalize = function(){
-    if (is_open(private$con)) close(private$con)
-  }
   , logdata = function(){
      read.csv(private$tmpfile)
   }
   )
+  , private = list(finalize = function(){
+    if (is_open(private$con)) close(private$con)
+  })
 )
 
 # A reasonable connection closer
