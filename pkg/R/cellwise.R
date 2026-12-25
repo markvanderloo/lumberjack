@@ -60,6 +60,9 @@ cellwise <- R6Class("cellwise"
     , n       = NULL 
     , verbose = NULL
     , key     = NULL
+    , finalize = function(){
+      if (is_open(private$con)) close(private$con)
+    }
   )
   , public = list(
      label   = NULL
@@ -114,9 +117,6 @@ cellwise <- R6Class("cellwise"
       if (private$verbose){
         msgf("Dumped a log at %s",file)
       }
-  }
-  , finalize = function(){
-    if (is_open(private$con)) close(private$con)
   }
   , logdata = function(){
      read.csv(private$tmpfile)
