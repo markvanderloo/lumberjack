@@ -60,6 +60,9 @@ cellwise <- R6Class("cellwise"
     , n       = NULL 
     , verbose = NULL
     , key     = NULL
+    , finalize = function(){
+      if (is_open(private$con)) close(private$con)
+    }
   )
   , public = list(
      label   = NULL
@@ -119,9 +122,6 @@ cellwise <- R6Class("cellwise"
      read.csv(private$tmpfile)
   }
   )
-  , private = list(finalize = function(){
-    if (is_open(private$con)) close(private$con)
-  })
 )
 
 # A reasonable connection closer
